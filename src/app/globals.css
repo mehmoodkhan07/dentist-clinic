@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-primary: #1565C0;
+  --color-accent: #0288D1;
+  --color-gradient-end: #00BCD4;
+  --color-white: #FFFFFF;
+  --color-light-gray-bg: #F8FAFC;
+  --color-card-border: #E2E8F0;
+  --color-text-primary: #1A202C;
+  --color-text-secondary: #64748B;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  
+  --color-background: #F8FAFC;
+  --color-foreground: #1A202C;
+  --color-border: #E2E8F0;
+}
+
+@layer base {
+  :root {
+    --font-sans: var(--font-sans);
+    --font-mono: var(--font-mono);
+  }
+
+  * {
+    border-color: var(--color-card-border);
+  }
+
+  body {
+    background-color: var(--color-light-gray-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans), sans-serif;
+    overflow-x: hidden;
+    cursor: auto; /* Reset to normal cursor */
+  }
+
+  /* Elegant scrollbar matching the Doccure palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-light-gray-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
+/* Custom Interactive UI utilities */
+@layer utilities {
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, #1565C0 0%, #0288D1 50%, #00BCD4 100%);
+  }
+
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(21, 101, 192, 0.15), 0 8px 16px -8px rgba(21, 101, 192, 0.1);
+  }
+
+  /* Hide default browser scrollbar but keep scrolling functionality */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
