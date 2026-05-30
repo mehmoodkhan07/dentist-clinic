@@ -1,77 +1,76 @@
 'use client';
 
+// High-fidelity Custom Line-Drawn Neighborhood Site Map SVG
+const ArchitectureSiteMap = () => (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 400 400"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="text-travertine"
+    aria-label="Clinic neighborhood site plan map schematic"
+  >
+    {/* Outer Border Frame */}
+    <rect x="10" y="10" width="380" height="380" stroke="currentColor" strokeWidth="0.75" />
+
+    {/* Subtle Coordinate Grid Lines */}
+    <line x1="10" y1="100" x2="390" y2="100" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+    <line x1="10" y1="200" x2="390" y2="200" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+    <line x1="10" y1="300" x2="390" y2="300" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+
+    <line x1="100" y1="10" x2="100" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+    <line x1="200" y1="10" x2="200" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+    <line x1="300" y1="10" x2="300" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
+
+    {/* Neighborhood Street Blocks */}
+    {/* Avenue A / Clifton Road */}
+    <line x1="10" y1="250" x2="390" y2="250" stroke="currentColor" strokeWidth="2.5" />
+    <line x1="10" y1="275" x2="390" y2="275" stroke="currentColor" strokeWidth="0.75" />
+
+    {/* Street 5 / Block 5 Crossway */}
+    <line x1="150" y1="10" x2="150" y2="390" stroke="currentColor" strokeWidth="2" />
+    <line x1="170" y1="10" x2="170" y2="390" stroke="currentColor" strokeWidth="0.75" />
+
+    {/* Secondary Diagonal Pathway */}
+    <line x1="10" y1="80" x2="280" y2="390" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" />
+
+    {/* Buildings & Physical Parcels */}
+    {/* Parcel A */}
+    <rect x="40" y="60" width="70" height="90" stroke="currentColor" strokeWidth="0.75" fill="none" />
+    <line x1="40" y1="60" x2="110" y2="150" stroke="currentColor" strokeWidth="0.3" />
+
+    {/* Parcel B */}
+    <rect x="220" y="40" width="120" height="80" stroke="currentColor" strokeWidth="0.75" fill="none" />
+
+    {/* Parcel C (The Clinic Block) */}
+    <rect x="200" y="160" width="90" height="60" stroke="currentColor" strokeWidth="1.25" fill="rgba(201, 190, 168, 0.05)" />
+
+    {/* Parcel D */}
+    <rect x="40" y="300" width="90" height="60" stroke="currentColor" strokeWidth="0.75" fill="none" />
+
+    {/* Architectural Text Labels in Mono font */}
+    <text x="20" y="240" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.1em">CLIFTON ROAD</text>
+    <text x="110" y="50" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.15em">BLOCK 5</text>
+    <text x="210" y="150" fill="currentColor" fontFamily="var(--font-mono)" fontSize="5.5" letterSpacing="0.05em">FACULTY PLOT // C-12</text>
+    <text x="20" y="28" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.05em">{"24° 51' 36\" N  /  67° 00' 36\" E"}</text>
+    <text x="310" y="375" fill="currentColor" fontFamily="var(--font-mono)" fontSize="5.5" letterSpacing="0.1em">SCALE 1 : 500</text>
+
+    {/* Target Crosshairs for Clinic Location */}
+    <circle cx="245" cy="190" r="14" stroke="currentColor" strokeWidth="0.5" strokeDasharray="3 3" />
+    <line x1="245" y1="170" x2="245" y2="210" stroke="currentColor" strokeWidth="0.5" />
+    <line x1="225" y1="190" x2="265" y2="190" stroke="currentColor" strokeWidth="0.5" />
+
+    {/* Glowing Clinic Location Marker Dot - Saturated Red or Oxide Accent */}
+    <circle cx="245" cy="190" r="4.5" fill="#C44B3A" />
+
+    {/* Indicator Line pointing to Clinic */}
+    <path d="M245,190 L290,140 L340,140" stroke="#C44B3A" strokeWidth="0.75" strokeLinecap="round" />
+    <text x="295" y="134" fill="#C44B3A" fontFamily="var(--font-mono)" fontSize="6.5" fontWeight="bold" letterSpacing="0.15em">THE CLINIC</text>
+  </svg>
+);
+
 export default function Contact() {
-
-  // High-fidelity Custom Line-Drawn Neighborhood Site Map SVG
-  const ArchitectureSiteMap = () => (
-    <svg
-      width="100%"
-      height="100%"
-      viewBox="0 0 400 400"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="text-travertine"
-      aria-label="Clinic neighborhood site plan map schematic"
-    >
-      {/* Outer Border Frame */}
-      <rect x="10" y="10" width="380" height="380" stroke="currentColor" strokeWidth="0.75" />
-
-      {/* Subtle Coordinate Grid Lines */}
-      <line x1="10" y1="100" x2="390" y2="100" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-      <line x1="10" y1="200" x2="390" y2="200" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-      <line x1="10" y1="300" x2="390" y2="300" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-
-      <line x1="100" y1="10" x2="100" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-      <line x1="200" y1="10" x2="200" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-      <line x1="300" y1="10" x2="300" y2="390" stroke="currentColor" strokeWidth="0.3" strokeDasharray="3 6" />
-
-      {/* Neighborhood Street Blocks */}
-      {/* Avenue A / Clifton Road */}
-      <line x1="10" y1="250" x2="390" y2="250" stroke="currentColor" strokeWidth="2.5" />
-      <line x1="10" y1="275" x2="390" y2="275" stroke="currentColor" strokeWidth="0.75" />
-
-      {/* Street 5 / Block 5 Crossway */}
-      <line x1="150" y1="10" x2="150" y2="390" stroke="currentColor" strokeWidth="2" />
-      <line x1="170" y1="10" x2="170" y2="390" stroke="currentColor" strokeWidth="0.75" />
-
-      {/* Secondary Diagonal Pathway */}
-      <line x1="10" y1="80" x2="280" y2="390" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" />
-
-      {/* Buildings & Physical Parcels */}
-      {/* Parcel A */}
-      <rect x="40" y="60" width="70" height="90" stroke="currentColor" strokeWidth="0.75" fill="none" />
-      <line x1="40" y1="60" x2="110" y2="150" stroke="currentColor" strokeWidth="0.3" />
-
-      {/* Parcel B */}
-      <rect x="220" y="40" width="120" height="80" stroke="currentColor" strokeWidth="0.75" fill="none" />
-
-      {/* Parcel C (The Clinic Block) */}
-      <rect x="200" y="160" width="90" height="60" stroke="currentColor" strokeWidth="1.25" fill="rgba(201, 190, 168, 0.05)" />
-
-      {/* Parcel D */}
-      <rect x="40" y="300" width="90" height="60" stroke="currentColor" strokeWidth="0.75" fill="none" />
-
-      {/* Architectural Text Labels in Mono font */}
-      <text x="20" y="240" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.1em">CLIFTON ROAD</text>
-      <text x="110" y="50" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.15em">BLOCK 5</text>
-      <text x="210" y="150" fill="currentColor" fontFamily="var(--font-mono)" fontSize="5.5" letterSpacing="0.05em">FACULTY PLOT // C-12</text>
-      <text x="20" y="28" fill="currentColor" fontFamily="var(--font-mono)" fontSize="6" letterSpacing="0.05em">24° 51' 36\" N  /  67° 00' 36\" E</text>
-      <text x="310" y="375" fill="currentColor" fontFamily="var(--font-mono)" fontSize="5.5" letterSpacing="0.1em">SCALE 1 : 500</text>
-
-      {/* Target Crosshairs for Clinic Location */}
-      <circle cx="245" cy="190" r="14" stroke="currentColor" strokeWidth="0.5" strokeDasharray="3 3" />
-      <line x1="245" y1="170" x2="245" y2="210" stroke="currentColor" strokeWidth="0.5" />
-      <line x1="225" y1="190" x2="265" y2="190" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Glowing Clinic Location Marker Dot - Saturated Red or Oxide Accent */}
-      <circle cx="245" cy="190" r="4.5" fill="#C44B3A" />
-
-      {/* Indicator Line pointing to Clinic */}
-      <path d="M245,190 L290,140 L340,140" stroke="#C44B3A" strokeWidth="0.75" strokeLinecap="round" />
-      <text x="295" y="134" fill="#C44B3A" fontFamily="var(--font-mono)" fontSize="6.5" fontWeight="bold" letterSpacing="0.15em">THE CLINIC</text>
-    </svg>
-  );
-
   return (
     <section
       id="contact"

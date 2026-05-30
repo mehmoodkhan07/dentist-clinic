@@ -14,6 +14,7 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
   const { role, content, timestamp, richCard } = message;
   const isUser = role === 'user';
   const isSystem = role === 'system';
+  const data = richCard?.data as any;
 
   const timeStr = new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -87,17 +88,17 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full overflow-hidden border border-card-border shrink-0">
                   <img
-                    src={richCard.data.avatar || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400'}
-                    alt={richCard.data.name}
+                    src={data.avatar || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400'}
+                    alt={data.name}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-[9px] font-bold text-primary uppercase tracking-widest">{richCard.data.specialty}</span>
-                  <span className="font-sans font-bold text-xs text-text-primary">{richCard.data.name}</span>
+                  <span className="text-[9px] font-bold text-primary uppercase tracking-widest">{data.specialty}</span>
+                  <span className="font-sans font-bold text-xs text-text-primary">{data.name}</span>
                   <div className="flex items-center gap-1 mt-0.5 select-none">
                     <Star size={10} fill="currentColor" className="text-warning" />
-                    <span className="text-[9px] font-bold text-text-secondary">{richCard.data.rating?.toFixed(1) || '5.0'}</span>
+                    <span className="text-[9px] font-bold text-text-secondary">{data.rating?.toFixed(1) || '5.0'}</span>
                   </div>
                 </div>
               </div>
@@ -105,9 +106,9 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
                 Specialist in conservative biological preservation, smile restoration, and clinical micro-endodontics.
               </p>
               <div className="flex justify-between items-center border-t border-card-border/50 pt-2.5 mt-1">
-                <span className="font-mono font-bold text-[10px] text-primary">PKR {richCard.data.consultationFee}</span>
+                <span className="font-mono font-bold text-[10px] text-primary">PKR {data.consultationFee}</span>
                 <button
-                  onClick={() => onActionSelect?.('select_doctor', richCard.data)}
+                  onClick={() => onActionSelect?.('select_doctor', data)}
                   className="bg-primary hover:bg-primary/95 text-white font-sans font-bold text-[9px] uppercase tracking-wider py-1.5 px-4 rounded-full transition-all cursor-pointer shadow-sm"
                 >
                   Book with Doctor
@@ -121,17 +122,17 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
             <div className="bg-white border-l-4 border-primary border border-card-border rounded-2xl p-4 flex flex-col gap-2.5 shadow-sm">
               <div className="flex items-center gap-2 text-primary font-bold text-xs select-none">
                 <Sparkles size={13} />
-                <span>{richCard.data.name}</span>
+                <span>{data.name}</span>
               </div>
               <p className="font-sans text-[10px] text-text-secondary leading-relaxed">
-                {richCard.data.shortDescription}
+                {data.shortDescription}
               </p>
               <div className="flex items-center gap-4 text-[9px] font-sans text-text-secondary select-none">
-                <span>⏱ {richCard.data.duration || '45-60 mins'}</span>
-                <span className="border-l border-card-border pl-4">PKR {richCard.data.price?.from} - {richCard.data.price?.to}</span>
+                <span>⏱ {data.duration || '45-60 mins'}</span>
+                <span className="border-l border-card-border pl-4">PKR {data.price?.from} - {data.price?.to}</span>
               </div>
               <button
-                onClick={() => onActionSelect?.('select_service', richCard.data)}
+                onClick={() => onActionSelect?.('select_service', data)}
                 className="bg-primary hover:bg-primary/95 text-white font-sans font-bold text-[9px] uppercase tracking-wider py-2 rounded-full transition-all cursor-pointer text-center mt-2 shadow-sm"
               >
                 Intake Consultation
@@ -144,15 +145,15 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
             <div className="bg-white border border-card-border rounded-2xl p-4 shadow-sm flex flex-col gap-3">
               <div className="flex items-center gap-1.5 text-text-primary font-bold text-xs pb-2 border-b border-card-border/50 select-none">
                 <Clock size={13} className="text-primary" />
-                <span>Select Available Coordinates ({richCard.data.date})</span>
+                <span>Select Available Coordinates ({data.date})</span>
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 py-1">
-                {richCard.data.slots && richCard.data.slots.length > 0 ? (
-                  richCard.data.slots.map((slot: string) => (
+                {data.slots && data.slots.length > 0 ? (
+                  data.slots.map((slot: string) => (
                     <button
                       key={slot}
-                      onClick={() => onActionSelect?.('select_slot', { date: richCard.data.date, time: slot })}
+                      onClick={() => onActionSelect?.('select_slot', { date: data.date, time: slot })}
                       className="py-1.5 border border-card-border hover:border-primary hover:bg-primary/5 rounded-lg font-sans font-semibold text-[10px] text-text-secondary hover:text-primary transition-all cursor-pointer text-center"
                     >
                       {slot}
@@ -177,25 +178,25 @@ export default function ChatMessage({ message, onQuickReplyClick, onActionSelect
               <div className="flex flex-col gap-2 font-sans text-[10px] text-text-secondary py-1">
                 <div className="flex justify-between items-center">
                   <span>Specialist:</span>
-                  <span className="font-bold text-text-primary">{richCard.data.doctorName}</span>
+                  <span className="font-bold text-text-primary">{data.doctorName}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Service:</span>
-                  <span className="font-bold text-text-primary">{richCard.data.serviceName}</span>
+                  <span className="font-bold text-text-primary">{data.serviceName}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Date/Time:</span>
-                  <span className="font-bold text-text-primary">{richCard.data.date} at {richCard.data.time}</span>
+                  <span className="font-bold text-text-primary">{data.date} at {data.time}</span>
                 </div>
                 <div className="flex justify-between items-center border-t border-card-border/40 pt-2 mt-1 select-none">
                   <span>Consulting Fee:</span>
-                  <span className="font-mono font-bold text-xs text-primary">PKR {richCard.data.fee}</span>
+                  <span className="font-mono font-bold text-xs text-primary">PKR {data.fee}</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5 mt-2">
                 <button
-                  onClick={() => onActionSelect?.('confirm_booking', richCard.data)}
+                  onClick={() => onActionSelect?.('confirm_booking', data)}
                   className="w-full bg-primary hover:bg-primary/95 text-white font-sans font-bold text-[10px] uppercase tracking-wider py-2.5 rounded-full transition-all cursor-pointer shadow-sm"
                 >
                   Confirm Slot Booking ✓

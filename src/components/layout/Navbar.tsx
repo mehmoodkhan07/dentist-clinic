@@ -72,9 +72,13 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
 
           {/* Logo Section */}
-          <Link href="/" className="flex items-center gap-2 select-none group">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform duration-300">
-              MC
+          <Link href="/" className="flex items-center gap-3 select-none group">
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-white border border-card-border flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
+              <img
+                src="/logo.png"
+                alt="Marsh Clinic Logo"
+                className="w-full h-full object-cover scale-115"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-sans font-bold text-lg text-primary tracking-wide leading-none">

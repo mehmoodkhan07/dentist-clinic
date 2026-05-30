@@ -218,7 +218,7 @@ export default function AIInsightsDashboard() {
                 >
                   <div className="flex flex-col text-left max-w-sm">
                     <span className="font-sans font-semibold text-xs text-text-primary">
-                      "{gap.question}"
+                      {`"${gap.question}"`}
                     </span>
                     <span className="text-[9px] font-bold text-primary uppercase mt-1">
                       Category: {gap.category} · Asked {gap.timesAsked} times

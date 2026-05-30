@@ -5,6 +5,8 @@ import Appointment from '@/models/Appointment';
 import Doctor from '@/models/Doctor';
 import Service from '@/models/Service';
 
+import { getNextSequenceValue } from '@/lib/counter';
+
 export async function POST(request: Request) {
   try {
     const session = await auth();
@@ -29,9 +31,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Doctor or Service could not be resolved.' }, { status: 404 });
     }
 
-    // Generate consecutive sequential Appointment ID reference
-    const totalCount = await Appointment.countDocuments();
-    const formattedId = `APT-${new Date().getFullYear()}-${String(totalCount + 1).padStart(4, '0')}`;
+    // Generate consecutive sequential Appointment ID reference atomically
+    const seq = await getNextSequenceValue('appointment');
+    const formattedId = `APT-${new Date().getFullYear()}-${String(seq).padStart(4, '0')}`;
 
     // Create Appointment record in database
     const newAppointment = await Appointment.create({

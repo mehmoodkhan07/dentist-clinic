@@ -260,7 +260,7 @@ export default function ChatWindow() {
             </div>
             <h3 className="font-sans font-bold text-xs text-text-primary">Welcome to Marsh Clinic!</h3>
             <p className="font-sans text-[10px] text-text-secondary mt-1 leading-relaxed max-w-[200px]">
-              I'm Aria. I can answer inquiries, schedule treatments, and help you find the right doctor.
+              I&apos;m Aria. I can answer inquiries, schedule treatments, and help you find the right doctor.
             </p>
           </div>
         ) : (

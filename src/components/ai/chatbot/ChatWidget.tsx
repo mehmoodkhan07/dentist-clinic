@@ -52,7 +52,7 @@ export default function ChatWidget() {
                 <X size={12} />
               </button>
               <p className="font-sans text-xs font-semibold text-text-primary leading-relaxed pr-3">
-                👋 Hi! I'm Aria, your dental assistant. How can I help you today?
+                👋 Hi! I&apos;m Aria, your dental assistant. How can I help you today?
               </p>
               <button
                 onClick={handleOpenClick}

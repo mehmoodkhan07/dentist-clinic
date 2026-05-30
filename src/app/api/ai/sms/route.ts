@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import mongoose from 'mongoose';
 import { connectToDatabase } from '@/lib/mongodb';
 import Appointment from '@/models/Appointment';
 

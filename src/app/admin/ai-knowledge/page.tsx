@@ -28,19 +28,6 @@ export default function AIKnowledgeDashboard() {
   const [tagsStr, setTagsStr] = useState('');
   const [formLoading, setFormLoading] = useState(false);
 
-  // Authenticate admin access
-  useEffect(() => {
-    if (status === 'authenticated') {
-      if ((session.user as any).role !== 'admin') {
-        router.push('/dashboard');
-      } else {
-        loadKnowledgeDocs();
-      }
-    } else if (status === 'unauthenticated') {
-      router.push('/login');
-    }
-  }, [status]);
-
   // Load articles from DB
   const loadKnowledgeDocs = async () => {
     try {
@@ -55,6 +42,19 @@ export default function AIKnowledgeDashboard() {
       setLoading(false);
     }
   };
+
+  // Authenticate admin access
+  useEffect(() => {
+    if (status === 'authenticated') {
+      if ((session.user as any).role !== 'admin') {
+        router.push('/dashboard');
+      } else {
+        loadKnowledgeDocs();
+      }
+    } else if (status === 'unauthenticated') {
+      router.push('/login');
+    }
+  }, [status]);
 
   // Create new article
   const handleAddDoc = async (e: React.FormEvent) => {
@@ -212,7 +212,7 @@ export default function AIKnowledgeDashboard() {
           <div className="lg:col-span-7 bg-white border border-card-border rounded-3xl p-6 shadow-sm overflow-hidden flex flex-col gap-5">
             <h4 className="font-sans font-bold text-sm text-text-primary select-none flex items-center gap-2">
               <CheckCircle size={16} className="text-success" />
-              <span>Aria's active RAG Index Directory</span>
+              <span>Aria&apos;s active RAG Index Directory</span>
             </h4>
 
             <div className="flex flex-col gap-4 max-h-[520px] overflow-y-auto pr-1">

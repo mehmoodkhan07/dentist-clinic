@@ -1,13 +1,16 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { auth } from '@/lib/auth';
+import NextAuth from 'next-auth';
+import { authConfig } from '@/lib/auth.config';
 
-export default async function middleware(request: NextRequest) {
-  const session = await auth();
+const { auth } = NextAuth(authConfig);
+
+export default auth(async function middleware(request: NextRequest & { auth: any }) {
+  const session = request.auth;
   const { pathname } = request.nextUrl;
 
   const isAuth = !!session?.user;
-  const userRole = (session?.user as any)?.role || 'patient';
+  const userRole = session?.user?.role || 'patient';
 
   // Dynamic Route categorization parameters
   const isPatientRoute = 
@@ -52,7 +55,7 @@ export default async function middleware(request: NextRequest) {
   }
 
   return NextResponse.next();
-}
+});
 
 // Map targeted endpoints for quick middleware triggers
 export const config = {

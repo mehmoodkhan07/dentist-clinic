@@ -128,7 +128,7 @@ export default function FAQPage() {
         {/* Call to Action */}
         <div className="border-t border-card-border pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col">
-            <h3 className="font-sans font-bold text-base text-text-primary">Can't find the answers you are looking for?</h3>
+            <h3 className="font-sans font-bold text-base text-text-primary">{"Can't find the answers you are looking for?"}</h3>
             <p className="font-sans text-xs text-text-secondary mt-1">Talk to our live AI Assistant Receptionist, Aria, or send us a message.</p>
           </div>
           <Link

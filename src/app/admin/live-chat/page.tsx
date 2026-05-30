@@ -33,19 +33,6 @@ export default function LiveChatDashboard() {
   const [sending, setSending] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Authenticate admin access
-  useEffect(() => {
-    if (status === 'authenticated') {
-      if ((session.user as any).role !== 'admin') {
-        router.push('/dashboard');
-      } else {
-        loadSessions();
-      }
-    } else if (status === 'unauthenticated') {
-      router.push('/login');
-    }
-  }, [status]);
-
   // Load chat sessions from backend
   const loadSessions = async () => {
     try {
@@ -66,6 +53,19 @@ export default function LiveChatDashboard() {
       setLoading(false);
     }
   };
+
+  // Authenticate admin access
+  useEffect(() => {
+    if (status === 'authenticated') {
+      if ((session.user as any).role !== 'admin') {
+        router.push('/dashboard');
+      } else {
+        loadSessions();
+      }
+    } else if (status === 'unauthenticated') {
+      router.push('/login');
+    }
+  }, [status]);
 
   // Poll for new messages every 5 seconds for real-time synchronization
   useEffect(() => {
@@ -330,7 +330,7 @@ export default function LiveChatDashboard() {
                     <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5 text-xs text-text-primary">
                         <ShieldAlert size={16} className="text-primary shrink-0 animate-pulse" />
-                        <span>Aria is actively managing this session. Click "Takeover" to send manual replies.</span>
+                        <span>{"Aria is actively managing this session. Click \"Takeover\" to send manual replies."}</span>
                       </div>
                       <button
                         onClick={handleTakeover}

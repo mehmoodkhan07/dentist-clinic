@@ -6,7 +6,7 @@ export interface ChatMessage {
   timestamp: Date;
   richCard?: {
     type: 'doctor' | 'service' | 'slots' | 'summary';
-    data: any;
+    data: unknown;
   };
 }
 

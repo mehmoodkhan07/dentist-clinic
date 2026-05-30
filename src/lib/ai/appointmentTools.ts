@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 import Doctor from '@/models/Doctor';
 import Appointment from '@/models/Appointment';
 import Service from '@/models/Service';
@@ -91,7 +91,7 @@ export const openaiToolsList = [
     }
   },
   {
-    type: 'type',
+    type: 'function',
     function: {
       name: 'escalate_to_human',
       description: 'Transfer this session immediately to a live human receptionist.',
@@ -153,8 +153,8 @@ export async function executeToolCall(
 
       // Query already booked appointments for the doctor on date
       const booked = await Appointment.find({
-        doctorId: args.doctorId,
-        appointmentDate: args.date,
+        doctor: args.doctorId,
+        appointmentDate: new Date(args.date),
         status: { $ne: 'cancelled' }
       });
 
@@ -182,15 +182,34 @@ export async function executeToolCall(
       const randomSuf = Math.floor(1000 + Math.random() * 9000);
       const bookingRef = `APT-2026-${randomSuf}`;
 
+      // Retrieve or create User for the patient binding
+      let patientId = sessionUser?.id;
+      if (!patientId) {
+        const email = (args.patientEmail || `guest_${Date.now()}_${Math.floor(Math.random() * 1000)}@marshclinic.com`).toLowerCase();
+        let user = await User.findOne({ email });
+        if (!user) {
+          const salt = await bcrypt.genSalt(10);
+          const hashedPassword = await bcrypt.hash(Math.random().toString(36).slice(-10), salt);
+          user = await User.create({
+            name: args.patientName || 'Guest Patient',
+            email,
+            password: hashedPassword,
+            phone: args.patientPhone || '',
+            role: 'patient',
+            provider: 'credentials',
+            isActive: true,
+            isVerified: false
+          });
+        }
+        patientId = user._id.toString();
+      }
+
       const newApp = await Appointment.create({
         appointmentId: bookingRef,
-        // Bind to patient's default seeded user if name matches, or create guest placeholder
-        patientName: args.patientName,
-        patientPhone: args.patientPhone,
-        patientEmail: args.patientEmail,
-        doctorId: args.doctorId,
-        serviceId: args.serviceId,
-        appointmentDate: args.date,
+        patient: patientId,
+        doctor: args.doctorId,
+        service: args.serviceId,
+        appointmentDate: new Date(args.date),
         appointmentTime: args.time,
         type: 'in-person',
         symptoms: args.symptoms || 'Intake scheduled via AI Assistant',
@@ -286,8 +305,8 @@ export async function executeToolCall(
       ];
 
       const booked = await Appointment.find({
-        doctorId: doc._id,
-        appointmentDate: targetDate,
+        doctor: doc._id,
+        appointmentDate: new Date(targetDate),
         status: { $ne: 'cancelled' }
       });
 
@@ -356,14 +375,34 @@ export async function executeToolCall(
       const randomSuf = Math.floor(1000 + Math.random() * 9000);
       const bookingRef = `APT-2026-${randomSuf}`;
 
+      // Retrieve or create User for the patient binding
+      let patientId = sessionUser?.id;
+      if (!patientId) {
+        const email = (patientEmail || `guest_${Date.now()}_${Math.floor(Math.random() * 1000)}@marshclinic.com`).toLowerCase();
+        let user = await User.findOne({ email });
+        if (!user) {
+          const salt = await bcrypt.genSalt(10);
+          const hashedPassword = await bcrypt.hash(Math.random().toString(36).slice(-10), salt);
+          user = await User.create({
+            name: patientName,
+            email,
+            password: hashedPassword,
+            phone: patientPhone || '',
+            role: 'patient',
+            provider: 'credentials',
+            isActive: true,
+            isVerified: false
+          });
+        }
+        patientId = user._id.toString();
+      }
+
       const newApp = await Appointment.create({
         appointmentId: bookingRef,
-        patientName,
-        patientPhone,
-        patientEmail,
-        doctorId: args.doctorId,
-        serviceId: args.serviceId || serv?._id,
-        appointmentDate: args.date,
+        patient: patientId,
+        doctor: args.doctorId,
+        service: args.serviceId || serv?._id,
+        appointmentDate: new Date(args.date),
         appointmentTime: args.time,
         type: 'in-person',
         symptoms: 'Intake scheduled via Aria AI Receptionist',

@@ -17,8 +17,7 @@ interface GlobalMongoose {
 }
 
 declare global {
-  // eslint-disable-next-line no-var
-  var mongooseCached: GlobalMongoose;
+  var mongooseCached: GlobalMongoose; // eslint-disable-line no-var
 }
 
 let cached = global.mongooseCached;

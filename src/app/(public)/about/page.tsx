@@ -103,7 +103,7 @@ export default function AboutPage() {
         {/* Segment 4: Biological Preservation Quote */}
         <div className="bg-bone border border-card-border rounded-3xl py-12 px-8 md:px-16 text-center flex flex-col items-center justify-center gap-6">
           <p className="font-serif italic text-lg md:text-2xl text-text-primary max-w-3xl leading-relaxed">
-            "We view dental anatomy under a microscope—not just to treat, but to honor the natural layered beauty of ivory, enamel, and biological symmetry."
+            {"\"We view dental anatomy under a microscope—not just to treat, but to honor the natural layered beauty of ivory, enamel, and biological symmetry.\""}
           </p>
           <span className="text-[10px] font-sans font-semibold text-text-secondary uppercase tracking-widest">
             — Dr. Sarah Chiswick, Clinical Director
